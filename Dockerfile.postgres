@@ -1,0 +1,14 @@
+# PostgreSQL Database with optimal job scheduler configuration
+FROM postgres:16-alpine
+
+# Set environment variables for job scheduler database
+ENV POSTGRES_DB=job_scheduler \
+    POSTGRES_USER=scheduler_user \
+    POSTGRES_PASSWORD=scheduler_password
+
+# Expose PostgreSQL port
+EXPOSE 5432
+
+# Health check
+HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=5 \
+    CMD pg_isready -U scheduler_user -d job_scheduler || exit 1
