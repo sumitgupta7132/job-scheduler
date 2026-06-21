@@ -22,6 +22,12 @@ docker-compose up -d
 
 Wait ~10 seconds for PostgreSQL and the app to be ready.
 
+### DashBoard
+```dtd
+curl http://localhost:8080/dashboard.html
+```
+Use Dashboard to Create and Manage Jobs
+
 ### Test It
 ```bash
 # Check health
@@ -324,7 +330,7 @@ docker system prune
 ## Next Steps
 
 1. Start it: `docker-compose up -d`
-2. Open the dashboard: `http://localhost:8080`
+2. Open the dashboard: `http://localhost:8080/dashboard.html`
 3. Create a job
 4. Watch it run!
 
